@@ -49,9 +49,8 @@ const FORWARDED_CLIENT_HEADERS = [
 ]
 
 /**
- * Web Bot Auth headers an AI agent's browser signs the request with, forwarded
- * when present and at most 4096 bytes. The API ignores a longer one, so it is
- * dropped here rather than refused.
+ * Signature headers, forwarded when present and at most 4096 bytes. The API
+ * ignores a longer one, so it is dropped here rather than refused.
  */
 const SIGNATURE_HEADERS = ['signature', 'signature-input', 'signature-agent']
 const MAX_SIGNATURE_HEADER_BYTES = 4096

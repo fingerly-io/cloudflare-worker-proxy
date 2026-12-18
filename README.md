@@ -106,7 +106,7 @@ The Worker forwards raw request body bytes untouched (capped at 1 MiB), sends
 the visitor's address from `CF-Connecting-IP` (answering `500` when that header
 does not hold one IP address), forwards allowlisted client headers
 (`x-api-key`, `content-type`, `idempotency-key`, `user-agent`, `sec-fetch-*`,
-`sec-ch-ua*`, and the Web Bot Auth `signature`, `signature-input` and
+`sec-ch-ua*`, and the `signature`, `signature-input` and
 `signature-agent` when at most 4096 bytes each), and forwards one value from `request.cf`: the JA4 TLS
 fingerprint in `request.cf.botManagement.ja4`, sent as `x-fingerly-edge-ja4`
 only when Cloudflare provides it and it is shaped like JA4. Cloudflare provides

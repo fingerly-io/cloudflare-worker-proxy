@@ -289,7 +289,7 @@ const browserVisitor = {
   'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty',
 }
 
-/** The Web Bot Auth headers an AI agent's browser adds to its requests. */
+/** Signature headers as a client sends them. */
 const signed = {
   signature: 'sig1=:dGVzdC1zaWduYXR1cmU=:',
   'signature-input': 'sig1=("@authority" "signature-agent");created=1735689600;keyid="k1";alg="ed25519";tag="web-bot-auth"',
@@ -345,7 +345,7 @@ describe('header allowlists', () => {
     expect([...result.headers.keys()].filter((name) => !RELAYED_RESPONSE.test(name))).toEqual([])
   })
 
-  it('drops a Web Bot Auth header over 4096 bytes and still forwards the request', async () => {
+  it('drops a signature header over 4096 bytes and still forwards the request', async () => {
     const fetchMock = stubUpstream()
     const atCap = `"https://${'a'.repeat(4096 - 10)}"`
     expect(atCap).toHaveLength(4096)
@@ -365,7 +365,7 @@ describe('header allowlists', () => {
     expect(result.headers.get('cache-control')).toBe('no-store')
   })
 
-  it('counts a Web Bot Auth header in the UTF-8 bytes the runtime sends, not in characters', async () => {
+  it('counts a signature header in the UTF-8 bytes the runtime sends, not in characters', async () => {
     const fetchMock = stubUpstream()
     // workerd reads header bytes as UTF-8, so 4098 bytes on the wire arrive as
     // 1366 characters; Node's Headers cannot hold such a value, so it is read here.
